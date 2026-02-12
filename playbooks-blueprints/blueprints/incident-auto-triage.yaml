@@ -1,0 +1,45 @@
+apiVersion: automation.foundry/v1alpha1
+kind: Blueprint
+metadata:
+  name: incident-auto-triage
+  version: "1.0.0"
+  description: Automated intake, classification, and routing of incident alerts.
+  tags:
+    - incident-response
+    - ops
+    - triage
+spec:
+  inputs:
+    alert_payload:
+      type: object
+      description: Raw JSON payload from the monitoring system.
+    source:
+      type: string
+      description: Source of the alert (e.g., Prometheus, PagerDuty).
+  steps:
+    - name: ingest
+      action: intake
+      description: Parse and normalize the alert payload.
+      timeout: 10s
+    - name: classify
+      action: classify
+      description: Determine severity and affected components.
+      params:
+        ruleset: standard-triage
+    - name: enrich
+      action: enrich
+      description: Fetch recent logs and deployment history.
+      timeout: 30s
+      on_failure: continue
+    - name: page
+      action: page
+      description: Notify the on-call engineer if severity > P3.
+      condition: "${ctx.severity} <= 3"
+    - name: ticket
+      action: ticket
+      description: Create a Jira ticket for tracking.
+      params:
+        project: OPS
+  rollback:
+    action: none
+    description: No rollback action for triage flows.

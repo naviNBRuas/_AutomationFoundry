@@ -1,0 +1,61 @@
+apiVersion: automation.foundry/v1alpha1
+kind: Blueprint
+metadata:
+  name: deploy-canary
+  version: "1.0.0"
+  description: Progressive canary deployment with automated health checks at each stage.
+  tags:
+    - deployment
+    - canary
+    - web-service
+spec:
+  inputs:
+    service_name:
+      type: string
+      description: Name of the service to deploy.
+    image_tag:
+      type: string
+      description: Docker image tag to deploy.
+  steps:
+    - name: preflight
+      action: checks
+      description: Verify cluster health and resource quotas.
+      timeout: 30s
+    - name: rollout-10
+      action: deploy
+      params:
+        percent: 10
+        image: "${inputs.image_tag}"
+      timeout: 5m
+      on_failure: rollback
+    - name: health-10
+      action: verify
+      description: Check error rates and latency for 10% traffic.
+      timeout: 2m
+      on_failure: rollback
+    - name: rollout-50
+      action: deploy
+      params:
+        percent: 50
+        image: "${inputs.image_tag}"
+      timeout: 5m
+      on_failure: rollback
+    - name: health-50
+      action: verify
+      description: Check error rates and latency for 50% traffic.
+      timeout: 5m
+      on_failure: rollback
+    - name: rollout-100
+      action: deploy
+      params:
+        percent: 100
+        image: "${inputs.image_tag}"
+      timeout: 5m
+      on_failure: rollback
+    - name: postverify
+      action: verify
+      description: Final system-wide health check.
+      timeout: 1m
+  rollback:
+    action: rollback
+    description: Revert traffic to previous stable version immediately.

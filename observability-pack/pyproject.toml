@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "observability-pack"
+version = "0.1.0"
+description = "Observability helpers for Automation-Foundry"
+authors = [{name = "Automation Foundry"}]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+license = {text = "MIT"}
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

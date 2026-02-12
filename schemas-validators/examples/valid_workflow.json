@@ -1,0 +1,20 @@
+{
+  "version": "1.0",
+  "name": "Example Workflow",
+  "tasks": [
+    {
+      "id": "build",
+      "run": "make build"
+    },
+    {
+      "id": "test",
+      "run": "make test",
+      "depends_on": ["build"]
+    },
+    {
+      "id": "deploy",
+      "run": "make deploy",
+      "depends_on": ["test"]
+    }
+  ]
+}

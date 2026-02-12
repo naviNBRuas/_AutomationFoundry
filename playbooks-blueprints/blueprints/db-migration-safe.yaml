@@ -1,0 +1,44 @@
+apiVersion: automation.foundry/v1alpha1
+kind: Blueprint
+metadata:
+  name: db-migration-safe
+  version: "1.0.0"
+  description: Safely migrates a database schema with preflight checks and rollback capabilities.
+  tags:
+    - database
+    - migration
+    - critical
+spec:
+  inputs:
+    target_db:
+      type: string
+      description: Connection string or identifier for the target database.
+    migration_version:
+      type: string
+      description: The target schema version to migrate to.
+  steps:
+    - name: preflight
+      action: checks
+      description: Ensure database connectivity and sufficient disk space.
+      timeout: 60s
+      on_failure: abort
+    - name: backup
+      action: backup
+      description: Create a full snapshot before applying changes.
+      timeout: 30m
+      on_failure: abort
+    - name: migrate
+      action: migrate
+      description: Apply schema changes.
+      params:
+        version: "${inputs.migration_version}"
+      timeout: 2h
+      on_failure: rollback
+    - name: verify
+      action: verify
+      description: Validate data integrity and application connectivity.
+      timeout: 5m
+      on_failure: rollback
+  rollback:
+    action: restore
+    description: Restore from the backup created in step 2.

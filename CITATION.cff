@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use Automation-Foundry in your research or project, please cite it as below."
+title: "Automation-Foundry: Enterprise-Grade Automation Building Blocks"
+version: 0.1.0
+date-released: 2026-01-05
+authors:
+  - family-names: "Ruas"
+    given-names: "Navin B."
+    affiliation: "Independent"
+    email: "founder@nbr.company"
+repository-code: "https://github.com/naviNBRuas/_AutomationFoundry"
+url: "https://github.com/naviNBRuas/_AutomationFoundry"
+license: MIT
+keywords:
+  - automation
+  - workflow-engine
+  - saga-pattern
+  - event-driven
+  - observability
+  - enterprise
+  - orchestration
+  - python
+abstract: >
+  Automation-Foundry is a comprehensive collection of 17 independent,
+  production-ready modules for building robust, observable, and secure
+  automation systems. Each module is designed with enterprise-grade
+  features including error handling, retry logic, observability,
+  security, and comprehensive testing. The foundry provides core
+  automation engines (workflow execution, event-driven routing, saga
+  orchestration), control plane components (approval gates, policy
+  enforcement), and infrastructure modules (observability, security,
+  persistence) that can be used individually or combined to build
+  complete automation platforms.

@@ -1,0 +1,6 @@
+include pyproject.toml
+include README.md
+include LICENSE
+recursive-include src *.py
+recursive-include src *.txt
+recursive-include examples *.py

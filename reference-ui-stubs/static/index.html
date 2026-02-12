@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automation-Foundry UI Stub</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Automation Foundry</h1>
+    <nav>
+      <a href="#" class="active">Dashboard</a>
+      <a href="#">Approvals</a>
+      <a href="#">Audit Logs</a>
+      <a href="#">Settings</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="dashboard-grid">
+      <!-- Approvals Card -->
+      <section class="card">
+        <h2>
+          Approvals
+          <button class="action-btn secondary" style="font-size: 0.8rem; padding: 0.2rem 0.5rem;">View All</button>
+        </h2>
+        <div id="approvals-list">
+          <p class="meta">Loading approvals...</p>
+        </div>
+      </section>
+
+      <!-- Audit Events Card -->
+      <section class="card">
+        <h2>
+          Audit Events
+          <span class="status-indicator">Live</span>
+        </h2>
+        <div id="audit-list">
+            <p class="meta">Loading audit logs...</p>
+        </div>
+      </section>
+
+      <!-- Workflows Card -->
+      <section class="card">
+        <h2>Workflows</h2>
+        <div id="workflows-list">
+            <p class="meta">Loading workflows...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Automation Foundry Reference UI. All rights reserved.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
