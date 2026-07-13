@@ -38,7 +38,7 @@ jobs:
       - name: Install and test
         working-directory: ${{ steps.tag.outputs.package }}
         run: |
-          pip install -e . pytest
+          pip install -e ".[dev]" pytest pytest-cov
           python -m pytest tests -v
 
       - name: Build distribution
