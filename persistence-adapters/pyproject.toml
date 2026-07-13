@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "persistence-adapters"
-version = "0.1.0"
+version = "1.0.0"
 description = "Persistence adapter interfaces for Automation-Foundry"
 authors = [{name = "Automation Foundry"}]
 readme = "README.md"

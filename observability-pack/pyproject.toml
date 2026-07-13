@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "observability-pack"
-version = "0.1.0"
+version = "1.0.0"
 description = "Observability helpers for Automation-Foundry"
 authors = [{name = "Automation Foundry"}]
 readme = "README.md"

@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-python:
+    name: test (${{ matrix.package }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - audit-first-automation
+          - connectors-library
+          - devex-cli
+          - event-driven-automation
+          - feature-flags
+          - human-in-the-loop-gates
+          - observability-pack
+          - persistence-adapters
+          - policy-as-code
+          - rollback-aware-automation
+          - schemas-validators
+          - secrets-identity-fabric
+          - security-guardrails
+          - simulation-toolkit
+          - task-runner
+          - workflow-engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install package
+        working-directory: ${{ matrix.package }}
+        run: pip install -e ".[dev]" || pip install -e . pytest
+      - name: Run tests
+        working-directory: ${{ matrix.package }}
+        run: python -m pytest tests -v
+      - name: Build distribution
+        working-directory: ${{ matrix.package }}
+        run: |
+          pip install build
+          python -m build
+
+  validate-blueprints:
+    name: validate (playbooks-blueprints)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install validator deps
+        working-directory: playbooks-blueprints
+        run: pip install -r scripts/requirements.txt
+      - name: Validate blueprints
+        working-directory: playbooks-blueprints
+        run: python scripts/validate_blueprints.py
