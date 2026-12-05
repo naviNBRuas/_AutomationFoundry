@@ -16,7 +16,7 @@ We take security seriously at Automation-Foundry. If you discover a security vul
 
 **DO NOT** create a public GitHub issue for security vulnerabilities.
 
-Instead, please email founder@nbr.company with:
+Instead, please email contact@navinbruas.com with:
 
 1. **Description**: A clear description of the vulnerability
 2. **Impact**: Potential impact and affected components
